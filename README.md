@@ -127,11 +127,17 @@ Estadisticas completas del equipo incluyendo:
 
 ## Deploy
 
-La forma mas sencilla de desplegar es usando [Vercel](https://vercel.com):
+La app corre en Cloudflare Workers con [vinext](https://vinext.dev). Cada push a `main` despliega a produccion y cada PR genera un preview.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anthoniriv/football-analytics)
+```bash
+npm run deploy:vinext
+```
 
-No olvides configurar la variable de entorno `API_FOOTBALL_KEY` en tu proyecto de Vercel.
+El Worker necesita el secreto `API_FOOTBALL_KEY`:
+
+```bash
+npx wrangler secret put API_FOOTBALL_KEY --name football-analytics
+```
 
 ## Licencia
 
